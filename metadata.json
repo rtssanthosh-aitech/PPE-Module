@@ -1,0 +1,8 @@
+{
+  "name": "Remix: ADC Energy Systems - PPE Management System",
+  "description": "Enterprise PPE inventory tracking, employee issuance portal, stock summaries, eligibility reporting, and material request workflow with multi-theme support and mobile responsiveness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
