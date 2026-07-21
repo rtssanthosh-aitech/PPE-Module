@@ -6,10 +6,8 @@ import {
   AlertTriangle, 
   Users, 
   FileText, 
-  TrendingUp, 
   ArrowRight, 
   ShieldAlert, 
-  CheckCircle2, 
   Plus,
   UserCheck
 } from 'lucide-react';
@@ -20,8 +18,6 @@ import {
   XAxis, 
   YAxis, 
   Tooltip, 
-  BarChart, 
-  Bar, 
   CartesianGrid 
 } from 'recharts';
 
@@ -52,16 +48,6 @@ export const DashboardView: React.FC = () => {
     { month: 'May', issuances: 84, boots: 32, helmets: 35 },
     { month: 'Jun', issuances: 96, boots: 40, helmets: 42 },
     { month: 'Jul', issuances: 112, boots: 48, helmets: 52 },
-  ];
-
-  // Stock category distribution
-  const categoryStockData = [
-    { category: 'Head Protection', stock: 225 },
-    { category: 'High-Vis Vests', stock: 295 },
-    { category: 'Footwear & Boots', stock: 85 },
-    { category: 'Hand Protection', stock: 325 },
-    { category: 'Eye & Face', stock: 268 },
-    { category: 'Fall Protection', stock: 28 },
   ];
 
   return (
@@ -152,57 +138,34 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* Analytics Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Issuance Monthly Trend Chart */}
-        <div className={`lg:col-span-2 p-5 rounded-xl border ${themeClasses.bgCard} space-y-4`}>
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100">Monthly PPE Issuance Volume</h3>
-              <p className="text-xs text-gray-500">Tracked safety gear distribution across active ADC projects</p>
-            </div>
-            <span className="text-xs font-mono text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded">
-              2026 Trend
-            </span>
+      {/* Analytics Chart Row */}
+      <div className={`p-5 rounded-xl border ${themeClasses.bgCard} space-y-4`}>
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100">Monthly PPE Issuance Volume</h3>
+            <p className="text-xs text-gray-500">Tracked safety gear distribution across active ADC projects</p>
           </div>
-
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={issuanceTrendData}>
-                <defs>
-                  <linearGradient id="colorIssuance" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563EB" stopOpacity={0.8}/>
-                    <stop offset="95%" stopColor="#2563EB" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="month" stroke="#888888" fontSize={11} />
-                <YAxis stroke="#888888" fontSize={11} />
-                <Tooltip />
-                <Area type="monotone" dataKey="issuances" stroke="#2563EB" fillOpacity={1} fill="url(#colorIssuance)" strokeWidth={2} />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+          <span className="text-xs font-mono text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded">
+            2026 Trend
+          </span>
         </div>
 
-        {/* Stock Breakdown Bar Chart */}
-        <div className={`p-5 rounded-xl border ${themeClasses.bgCard} space-y-4`}>
-          <div>
-            <h3 className="font-bold text-sm text-gray-900 dark:text-gray-100">Stock Availability by Category</h3>
-            <p className="text-xs text-gray-500">Current available inventory units</p>
-          </div>
-
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={categoryStockData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis type="number" stroke="#888888" fontSize={10} />
-                <YAxis dataKey="category" type="category" stroke="#888888" fontSize={10} width={100} />
-                <Tooltip />
-                <Bar dataKey="stock" fill="#10B981" radius={[0, 4, 4, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+        <div className="h-64 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={issuanceTrendData}>
+              <defs>
+                <linearGradient id="colorIssuance" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#2563EB" stopOpacity={0.8}/>
+                  <stop offset="95%" stopColor="#2563EB" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+              <XAxis dataKey="month" stroke="#888888" fontSize={11} />
+              <YAxis stroke="#888888" fontSize={11} />
+              <Tooltip />
+              <Area type="monotone" dataKey="issuances" stroke="#2563EB" fillOpacity={1} fill="url(#colorIssuance)" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
